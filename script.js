@@ -1,781 +1,541 @@
-/* =====================================
-ROHIT PORTFOLIO - PREMIUM FUTURISTIC
-===================================== */
+// ======================================
+// ROHIT PORTFOLIO - COMPLETE JAVASCRIPT
+// ======================================
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+// 1. LOADING SCREEN
 
-:root {
---bg: #050510;
---card: #101024;
---primary: #00f5ff;
---secondary: #8b5cf6;
---text: #ffffff;
---muted: #a0a0b8;
---border: rgba(0,245,255,0.2);
---nav-bg: rgba(12,12,32,0.85);
+window.addEventListener("load", () => {
+const loader = document.getElementById("loader");
+
+if (loader) {
+    setTimeout(() => {
+        loader.classList.add("hide");
+    }, 800);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-  }
+});
 
-html {
-scroll-padding-top: 110px;
-}
+// 2. MOBILE NAVBAR
 
-body {
-font-family: 'Poppins', sans-serif;
-background: var(--bg);
-color: var(--text);
-overflow-x: hidden;
-transition: background 0.4s, color 0.4s;
-}
+const menuToggle = document.getElementById("menuToggle");
+const navbar = document.getElementById("navbar");
 
-/* SCROLLBAR */
+if (menuToggle && navbar) {
 
-::-webkit-scrollbar {
-width: 7px;
-}
+menuToggle.addEventListener("click", () => {
 
-::-webkit-scrollbar-track {
-background: var(--bg);
-}
+    navbar.classList.toggle("show");
 
-::-webkit-scrollbar-thumb {
-background: var(--primary);
-border-radius: 20px;
-}
+    const isOpen = navbar.classList.contains("show");
 
-/* LOADING SCREEN */
+    menuToggle.innerHTML = isOpen
+        ? '<i class="fas fa-times"></i>'
+        : '<i class="fas fa-bars"></i>';
 
-#loader {
-position: fixed;
-inset: 0;
-background: #050510;
-display: flex;
-justify-content: center;
-align-items: center;
-flex-direction: column;
-z-index: 10000;
-transition: opacity 0.5s, visibility 0.5s;
-}
+    menuToggle.setAttribute("aria-expanded", isOpen);
 
-#loader h1 {
-font-size: 50px;
-color: var(--primary);
-letter-spacing: 5px;
-animation: glow 1.5s infinite alternate;
-}
+});
 
-#loader p {
-color: var(--muted);
-margin-top: 15px;
-font-size: 13px;
-}
+document.querySelectorAll(".nav-links a").forEach(link => {
 
-#loader.hide {
-opacity: 0;
-visibility: hidden;
-}
+    link.addEventListener("click", () => {
 
-@keyframes glow {
-from {
-text-shadow: 0 0 5px var(--primary);
-}
-to {
-text-shadow: 0 0 30px var(--primary);
-}
-}
+        navbar.classList.remove("show");
 
-/* NAVBAR */
+        menuToggle.innerHTML =
+            '<i class="fas fa-bars"></i>';
 
-.navbar {
-position: fixed;
-top: 15px;
-left: 5%;
-width: 90%;
-height: 75px;
-padding: 0 30px;
-display: flex;
-align-items: center;
-justify-content: space-between;
-background: var(--nav-bg);
-backdrop-filter: blur(20px);
--webkit-backdrop-filter: blur(20px);
-border: 1px solid var(--border);
-border-radius: 18px;
-z-index: 9999;
-box-shadow: 0 5px 30px rgba(0,245,255,0.08);
-}
+        menuToggle.setAttribute("aria-expanded", "false");
 
-.logo {
-text-decoration: none;
-font-size: 27px;
-font-weight: 800;
-color: var(--primary);
-letter-spacing: 2px;
-}
+    });
 
-.logo span {
-color: var(--secondary);
-}
+});
 
-.nav-links {
-display: flex;
-align-items: center;
-gap: 25px;
 }
 
-.nav-links a {
-text-decoration: none;
-color: var(--text);
-font-size: 13px;
-font-weight: 500;
-transition: 0.3s;
-position: relative;
-}
+// 3. ACTIVE NAVIGATION
 
-.nav-links a::after {
-content: "";
-position: absolute;
-bottom: -7px;
-left: 0;
-width: 0;
-height: 2px;
-background: var(--primary);
-transition: 0.3s;
-}
+const navLinks = document.querySelectorAll(".nav-links a");
 
-.nav-links a:hover::after,
-.nav-links a.active::after {
-width: 100%;
-}
+const sections = document.querySelectorAll("section[id]");
 
-.nav-links a:hover,
-.nav-links a.active {
-color: var(--primary);
-}
+if ("IntersectionObserver" in window) {
 
-.nav-actions {
-display: flex;
-gap: 15px;
-align-items: center;
-}
+const sectionObserver = new IntersectionObserver(entries => {
 
-.nav-actions button {
-background: transparent;
-border: none;
-color: var(--primary);
-font-size: 20px;
-cursor: pointer;
-}
+    entries.forEach(entry => {
 
-.menu-toggle {
-display: none;
-}
+        if (entry.isIntersecting) {
 
-/* HERO SECTION */
+            navLinks.forEach(link => {
 
-.hero {
-min-height: 100vh;
-display: flex;
-justify-content: center;
-align-items: center;
-text-align: center;
-padding: 140px 20px 70px;
-position: relative;
-overflow: hidden;
+                link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") === "#" + entry.target.id
+                );
 
-background:
-    radial-gradient(circle at 50% 45%, #15153b 0%, transparent 60%),
-    var(--bg);
+            });
 
-}
+        }
 
-.hero::before {
-content: "";
-position: absolute;
-width: 350px;
-height: 350px;
-border: 1px solid rgba(0,245,255,0.12);
-border-radius: 50%;
-animation: rotate 15s linear infinite;
-}
+    });
 
-.hero::after {
-content: "";
-position: absolute;
-width: 500px;
-height: 500px;
-border: 1px solid rgba(139,92,246,0.1);
-border-radius: 50%;
-animation: rotate 20s linear infinite reverse;
-}
+}, { threshold: 0.35 });
 
-@keyframes rotate {
-from {
-transform: rotate(0deg);
-}
-to {
-transform: rotate(360deg);
-}
-}
+sections.forEach(section => {
+    sectionObserver.observe(section);
+});
 
-.hero-content {
-position: relative;
-z-index: 2;
-max-width: 850px;
 }
 
-.hero-content > p:first-of-type {
-color: var(--primary);
-letter-spacing: 4px;
-font-size: 13px;
-margin: 20px 0;
-}
+// 4. DARK / LIGHT THEME
 
-.hero h1 {
-font-size: clamp(45px, 8vw, 90px);
-font-weight: 800;
-line-height: 1.2;
-}
+const themeToggle = document.getElementById("themeToggle");
 
-.hero h1 span {
-color: var(--primary);
-text-shadow: 0 0 30px rgba(0,245,255,0.45);
-}
+if (themeToggle) {
 
-.hero-description {
-max-width: 650px;
-margin: 25px auto;
-color: var(--muted);
-line-height: 1.8;
-font-size: 16px;
-}
+themeToggle.addEventListener("click", () => {
 
-.status {
-display: inline-flex;
-align-items: center;
-gap: 10px;
-padding: 10px 18px;
-border: 1px solid var(--border);
-border-radius: 30px;
-font-size: 12px;
-color: var(--muted);
-}
+    document.body.classList.toggle("light-theme");
 
-.status-dot {
-width: 8px;
-height: 8px;
-border-radius: 50%;
-background: #00ff88;
-box-shadow: 0 0 12px #00ff88;
-}
+    const isLight =
+        document.body.classList.contains("light-theme");
 
-/* BUTTONS */
+    themeToggle.innerHTML = isLight
+        ? '<i class="fas fa-sun"></i>'
+        : '<i class="fas fa-moon"></i>';
 
-.hero-buttons {
-display: flex;
-justify-content: center;
-flex-wrap: wrap;
-gap: 15px;
-margin-top: 30px;
-}
+});
 
-.btn {
-display: inline-block;
-padding: 13px 28px;
-background: var(--primary);
-color: #000;
-text-decoration: none;
-font-size: 13px;
-font-weight: 700;
-border-radius: 30px;
-border: 1px solid var(--primary);
-transition: 0.3s;
-box-shadow: 0 0 20px rgba(0,245,255,0.25);
 }
 
-.btn:hover {
-transform: translateY(-5px);
-box-shadow: 0 0 35px var(--primary);
-}
+// 5. TYPING ANIMATION
 
-.btn i {
-margin-left: 7px;
-}
+const typingText = document.getElementById("typingText");
 
-/* SOCIAL LINKS */
+const words = [
+"Web Developer",
+"Creative Thinker",
+"Tech Enthusiast",
+"Future Innovator"
+];
 
-.social-links {
-display: flex;
-justify-content: center;
-gap: 20px;
-margin: 30px 0;
-}
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
 
-.social-links a {
-width: 43px;
-height: 43px;
-display: flex;
-align-items: center;
-justify-content: center;
-border: 1px solid var(--border);
-border-radius: 50%;
-color: var(--primary);
-text-decoration: none;
-transition: 0.3s;
-}
+function typeAnimation() {
 
-.social-links a:hover {
-background: var(--primary);
-color: #000;
-transform: translateY(-5px);
-}
+if (!typingText) return;
 
-.live-clock {
-color: var(--muted);
-font-size: 13px;
-margin-top: 15px;
+const currentWord = words[wordIndex];
+
+if (deleting) {
+    charIndex--;
+} else {
+    charIndex++;
 }
 
-/* COMMON SECTIONS */
+typingText.textContent =
+    currentWord.substring(0, charIndex);
 
-section {
-padding: 100px 8%;
-}
+let speed = deleting ? 55 : 110;
 
-.section-title {
-text-align: center;
-font-size: clamp(30px, 5vw, 45px);
-margin-bottom: 55px;
-font-weight: 700;
-}
+if (!deleting && charIndex === currentWord.length) {
 
-.section-title span {
-color: var(--primary);
-}
+    deleting = true;
+    speed = 1300;
 
-/* ABOUT */
+} else if (deleting && charIndex === 0) {
 
-.about {
-max-width: 850px;
-margin: auto;
-text-align: center;
-}
+    deleting = false;
 
-.about h3 {
-font-size: 24px;
-margin-bottom: 20px;
-}
+    wordIndex = (wordIndex + 1) % words.length;
 
-.about > p {
-color: var(--muted);
-line-height: 2;
-font-size: 15px;
-}
+    speed = 400;
 
-.about-stats {
-display: grid;
-grid-template-columns: repeat(3, 1fr);
-gap: 20px;
-margin: 45px 0;
 }
 
-.about-stats div {
-padding: 25px 10px;
-border: 1px solid var(--border);
-background: var(--card);
-border-radius: 15px;
-}
+setTimeout(typeAnimation, speed);
 
-.about-stats h2 {
-color: var(--primary);
-font-size: 30px;
 }
 
-.about-stats p {
-color: var(--muted);
-font-size: 12px;
+if (typingText) {
+typeAnimation();
 }
 
-/* SKILLS */
+// 6. LIVE CLOCK
 
-.skills-container {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-gap: 22px;
-}
+function updateClock() {
 
-.skill-card {
-background: var(--card);
-border: 1px solid var(--border);
-border-radius: 18px;
-padding: 35px 20px;
-text-align: center;
-transition: 0.4s;
-}
+const clock = document.getElementById("clock");
 
-.skill-card i {
-color: var(--primary);
-margin-bottom: 18px;
-}
+if (!clock) return;
 
-.skill-card h3 {
-margin-bottom: 10px;
-}
+const now = new Date();
 
-.skill-card p {
-color: var(--muted);
-font-size: 13px;
-}
+clock.textContent = now.toLocaleTimeString("en-IN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit"
+});
 
-.skill-card:hover {
-transform: translateY(-10px);
-border-color: var(--primary);
-box-shadow: 0 0 25px rgba(0,245,255,0.15);
 }
 
-/* PROJECTS & SERVICES */
+updateClock();
+setInterval(updateClock, 1000);
 
-.projects-container {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-gap: 25px;
-}
+// 7. BACK TO TOP
 
-.project-card {
-background: var(--card);
-padding: 32px 25px;
-border: 1px solid rgba(139,92,246,0.25);
-border-radius: 18px;
-transition: 0.4s;
-}
+const backToTop = document.getElementById("backToTop");
 
-.project-card > i {
-color: var(--primary);
-margin-bottom: 20px;
-}
+if (backToTop) {
 
-.project-card h3 {
-color: var(--text);
-font-size: 20px;
-margin-bottom: 15px;
-}
+window.addEventListener("scroll", () => {
 
-.project-card p {
-color: var(--muted);
-font-size: 14px;
-line-height: 1.8;
-margin-bottom: 22px;
-}
+    backToTop.classList.toggle(
+        "show",
+        window.scrollY > 400
+    );
+
+});
+
+backToTop.addEventListener("click", () => {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 
-.project-card:hover {
-transform: translateY(-10px);
-border-color: var(--primary);
-box-shadow: 0 0 30px rgba(139,92,246,0.2);
+});
+
 }
+
+// 8. AI CHAT ASSISTANT
+
+const chatBox = document.getElementById("chatBox");
+const chatMessages = document.getElementById("chatMessages");
+const userInput = document.getElementById("userInput");
+
+let lastReply = "Hello! Welcome to Rohit's portfolio.";
 
-/* CONTACT */
+function toggleChat() {
 
-.contact {
-text-align: center;
-background:
-radial-gradient(circle at center, rgba(0,245,255,0.07), transparent 60%);
+if (!chatBox) return;
+
+const isOpen = chatBox.style.display === "block";
+
+chatBox.style.display = isOpen ? "none" : "block";
+
+if (!isOpen && userInput) {
+    userInput.focus();
 }
 
-.contact > p {
-color: var(--muted);
-margin: 20px 0 30px;
 }
+
+// 9. ADD CHAT MESSAGE
+
+function addMessage(message, sender) {
 
-/* AI CHAT */
+if (!chatMessages) return;
 
-.ai-chat {
-position: fixed;
-right: 25px;
-bottom: 25px;
-z-index: 9998;
+const messageElement = document.createElement("p");
+
+messageElement.textContent =
+    (sender === "user" ? "👤 You: " : "🤖 ROHIT AI: ") +
+    message;
+
+messageElement.style.padding = "10px";
+messageElement.style.margin = "8px 0";
+messageElement.style.borderRadius = "10px";
+
+messageElement.style.background =
+    sender === "user" ? "#202044" : "#15333b";
+
+chatMessages.appendChild(messageElement);
+
+chatMessages.scrollTop = chatMessages.scrollHeight;
+
 }
+
+// 10. SMART AI RESPONSES
+
+function getAIResponse(message) {
 
-.ai-button {
-width: 65px;
-height: 65px;
-border: none;
-border-radius: 50%;
-background: var(--primary);
-color: #000;
-font-size: 25px;
-cursor: pointer;
-box-shadow: 0 0 25px var(--primary);
-transition: 0.3s;
+const msg = message.toLowerCase().trim();
+
+if (!msg) {
+    return "Please ask me something.";
 }
 
-.ai-button:hover {
-transform: scale(1.1);
+// Greetings
+if (/^(hi|hello|hey|namaste|नमस्ते|हेलो)/i.test(msg)) {
+    return "Hello! Welcome to Rohit's futuristic portfolio. How can I help you?";
 }
 
-.chat-box {
-display: none;
-width: 320px;
-height: 450px;
-background: #101024;
-border: 1px solid var(--primary);
-border-radius: 18px;
-margin-bottom: 15px;
-overflow: hidden;
-box-shadow: 0 0 30px rgba(0,245,255,0.2);
+// Identity
+if (
+    msg.includes("who are you") ||
+    msg.includes("your name") ||
+    msg.includes("तुम कौन हो") ||
+    msg.includes("तुम्हारा नाम")
+) {
+    return "I am ROHIT AI Assistant, a demo virtual assistant on Rohit's portfolio.";
 }
 
-.chat-header {
-background: var(--primary);
-color: #000;
-padding: 17px;
-display: flex;
-align-items: center;
-justify-content: space-between;
-font-weight: 700;
+// About
+if (
+    msg.includes("about") ||
+    msg.includes("rohit") ||
+    msg.includes("रोहित")
+) {
+    return "Rohit is an aspiring web developer interested in coding, creative websites and technology.";
 }
 
-.chat-header button {
-background: transparent;
-border: none;
-font-size: 19px;
-cursor: pointer;
-color: #000;
+// Skills
+if (
+    msg.includes("skill") ||
+    msg.includes("technology") ||
+    msg.includes("कौशल")
+) {
+    return "This portfolio showcases HTML, CSS, JavaScript and AI experiments.";
 }
 
-.chat-messages {
-height: 285px;
-padding: 15px;
-overflow-y: auto;
-color: white;
-font-size: 13px;
+// Projects
+if (
+    msg.includes("project") ||
+    msg.includes("work") ||
+    msg.includes("प्रोजेक्ट")
+) {
+    return "Explore the Projects section to see the portfolio, AI assistant demo and web experiments.";
 }
 
-.chat-messages p {
-padding: 10px;
-margin: 8px 0;
-border-radius: 10px;
-line-height: 1.6;
+// Contact
+if (
+    msg.includes("contact") ||
+    msg.includes("email") ||
+    msg.includes("संपर्क")
+) {
+    return "Visit the Contact section to connect with Rohit by email.";
 }
 
-.chat-input {
-display: flex;
-gap: 7px;
-padding: 10px;
+// Services
+if (msg.includes("service") || msg.includes("सेवा")) {
+    return "The Services section introduces web development, UI design and responsive design.";
 }
 
-.chat-input input {
-flex: 1;
-min-width: 0;
-padding: 12px;
-border: none;
-outline: none;
-border-radius: 8px;
-background: #202044;
-color: white;
+// Time
+if (msg.includes("time") || msg.includes("समय")) {
+    return "Current time: " + new Date().toLocaleTimeString();
 }
 
-.chat-input button {
-padding: 12px;
-background: var(--primary);
-border: none;
-border-radius: 8px;
-cursor: pointer;
+// Date
+if (msg.includes("date") || msg.includes("तारीख")) {
+    return "Today's date: " + new Date().toLocaleDateString();
 }
 
-.voice-controls {
-display: flex;
-justify-content: center;
-gap: 12px;
-padding: 5px;
+// Thanks
+if (
+    msg.includes("thank") ||
+    msg.includes("धन्यवाद")
+) {
+    return "You're welcome! Thanks for visiting Rohit's portfolio.";
 }
 
-.voice-controls button {
-background: #202044;
-color: var(--primary);
-border: 1px solid var(--border);
-border-radius: 8px;
-padding: 9px;
-font-size: 11px;
-cursor: pointer;
+// Help
+if (
+    msg.includes("help") ||
+    msg.includes("मदद")
+) {
+    return "You can ask about Rohit, skills, projects, services and contact details.";
 }
 
-/* BACK TO TOP */
+// Unknown question
+return "Sorry, mujhe is sawal ka jawab nahi mila. Please kuch aur pucho!";
 
-#backToTop {
-position: fixed;
-bottom: 30px;
-left: 25px;
-width: 45px;
-height: 45px;
-background: var(--primary);
-color: #000;
-border: none;
-border-radius: 50%;
-cursor: pointer;
-display: none;
-z-index: 999;
-box-shadow: 0 0 15px var(--primary);
 }
 
-#backToTop.show {
-display: block;
-}
+// 11. SEND MESSAGE
 
-/* FOOTER */
+function sendMessage() {
 
-footer {
-background: #080817;
-border-top: 1px solid var(--border);
-text-align: center;
-padding: 40px 20px;
-}
+if (!userInput) return;
 
-footer .logo {
-margin-bottom: 15px;
-}
+const message = userInput.value.trim();
 
-footer p {
-color: var(--muted);
-font-size: 12px;
-margin: 10px 0;
-}
+if (!message) return;
 
-/* LIGHT THEME */
+addMessage(message, "user");
 
-body.light-theme {
---bg: #f4f7ff;
---card: #ffffff;
---text: #15152b;
---muted: #55556d;
---border: rgba(0,100,150,0.2);
---nav-bg: rgba(255,255,255,0.9);
-}
+userInput.value = "";
 
-body.light-theme .chat-box {
-background: #101024;
-}
+setTimeout(() => {
 
-body.light-theme .chat-messages {
-color: white;
-}
+    const reply = getAIResponse(message);
 
-/* MOBILE RESPONSIVE */
+    lastReply = reply;
 
-@media(max-width: 850px) {
+    addMessage(reply, "ai");
 
-.navbar {
-    top: 10px;
-    left: 3%;
-    width: 94%;
-    height: 65px;
-    padding: 0 18px;
-}
+    speak(reply);
 
-.logo {
-    font-size: 23px;
-}
+}, 500);
 
-.menu-toggle {
-    display: block;
 }
 
-.nav-links {
-    position: absolute;
-    top: 75px;
-    left: 0;
-    width: 100%;
-    display: none;
-    flex-direction: column;
-    gap: 0;
-    padding: 12px;
-    background: var(--nav-bg);
-    backdrop-filter: blur(20px);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-}
+// ENTER KEY
 
-.nav-links.show {
-    display: flex;
-}
+if (userInput) {
 
-.nav-links a {
-    width: 100%;
-    text-align: center;
-    padding: 14px;
-}
+userInput.addEventListener("keydown", event => {
 
-section {
-    padding: 85px 6%;
-}
+    if (event.key === "Enter") {
+        sendMessage();
+    }
 
-.hero h1 {
-    font-size: 48px;
-}
+});
 
-.about-stats {
-    gap: 10px;
 }
 
-.about-stats h2 {
-    font-size: 23px;
-}
+// 12. VOICE REPLY
 
-.chat-box {
-    width: min(320px, calc(100vw - 35px));
-}
+function speak(text) {
 
-}
+if (!("speechSynthesis" in window)) {
 
-/* SMALL MOBILE */
+    addMessage("Voice output is not supported in this browser.", "ai");
 
-@media(max-width: 450px) {
+    return;
 
-.hero h1 {
-    font-size: 40px;
 }
 
-.hero-description {
-    font-size: 13px;
-}
+window.speechSynthesis.cancel();
 
-.section-title {
-    font-size: 30px;
-}
+const speech = new SpeechSynthesisUtterance(text);
 
-.about-stats {
-    grid-template-columns: 1fr;
-}
+speech.lang = /[\u0900-\u097F]/.test(text)
+    ? "hi-IN"
+    : "en-IN";
 
-.projects-container {
-    grid-template-columns: 1fr;
-}
+speech.rate = 0.95;
+speech.pitch = 1;
 
-.ai-chat {
-    right: 12px;
-    bottom: 15px;
+window.speechSynthesis.speak(speech);
+
 }
+
+// SPEAK LAST REPLY
 
-.ai-button {
-    width: 58px;
-    height: 58px;
+function speakLast() {
+speak(lastReply);
 }
+
+// 13. VOICE INPUT
+
+function startVoice() {
+
+const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
 
+if (!SpeechRecognition) {
+
+    addMessage(
+        "Voice recognition is not supported. Try a compatible browser.",
+        "ai"
+    );
+
+    return;
+
 }
+
+const recognition = new SpeechRecognition();
+
+recognition.lang = "hi-IN";
+recognition.continuous = false;
+recognition.interimResults = false;
+
+recognition.onstart = () => {
+
+    addMessage("Listening... Please speak now.", "ai");
+
+};
+
+recognition.onresult = event => {
 
-/* REDUCED MOTION */
+    const voiceText =
+        event.results[0][0].transcript;
 
-@media(prefers-reduced-motion: reduce) {
-*,
-*::before,
-*::after {
-scroll-behavior: auto !important;
-animation-duration: 0.01ms !important;
-transition-duration: 0.01ms !important;
+    userInput.value = voiceText;
+
+    sendMessage();
+
+};
+
+recognition.onerror = () => {
+
+    addMessage(
+        "Sorry, voice recognition failed. Please try again.",
+        "ai"
+    );
+
+};
+
+recognition.start();
+
 }
+
+// 14. SCROLL REVEAL ANIMATION
+
+if ("IntersectionObserver" in window) {
+
+const revealObserver = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            revealObserver.unobserve(entry.target);
+
+        }
+
+    });
+
+}, { threshold: 0.1 });
+
+document.querySelectorAll(
+    ".skill-card, .project-card, .about-stats div"
+).forEach(element => {
+
+    element.style.opacity = "0";
+    element.style.transform = "translateY(25px)";
+    element.style.transition = "all 0.7s ease";
+
+    revealObserver.observe(element);
+
+});
+
+// Add visible animation style
+const revealStyle = document.createElement("style");
+
+revealStyle.textContent = `
+    .skill-card.visible,
+    .project-card.visible,
+    .about-stats div.visible {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+    }
+`;
+
+document.head.appendChild(revealStyle);
+
 }
+
+// 15. CONSOLE MESSAGE
+
+console.log(
+"%c ROHIT PORTFOLIO LOADED SUCCESSFULLY ",
+"background:#00f5ff;color:#000;font-size:16px;font-weight:bold;padding:10px;"
+);
